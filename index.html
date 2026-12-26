@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#15152d">
+<title>CSC Rising Survival Arena</title>
+<style>
+:root{--bg:#101126;--panel:#1d2041;--panel2:#292d57;--pink:#ff62b0;--cyan:#57e3ff;--yellow:#ffe27a;--green:#72f0b2;--white:#f8f8ff;--muted:#b9bddb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0,#35316b 0,transparent 35%),radial-gradient(circle at 100% 25%,#4b245a 0,transparent 30%),var(--bg);color:var(--white);min-height:100vh}
+main{max-width:980px;margin:auto;padding:18px 14px 60px}.hero{text-align:center;padding:24px 8px 16px}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(25px,6vw,46px);line-height:1.1;margin:10px 0;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted);margin:8px 0}.card{background:linear-gradient(145deg,#25294fef,#171a36f2);border:1px solid #ffffff20;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0003}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.hidden{display:none!important}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid #ffffff25;background:#10132c;color:white;border-radius:12px;padding:12px;font:inherit;outline:none}textarea{min-height:100px;resize:vertical}button{border:0;border-radius:13px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;color:#16152d;background:linear-gradient(100deg,var(--cyan),#a8f4ff);margin:5px 4px 5px 0}button.secondary{background:#393e70;color:white;border:1px solid #ffffff25}button.pink{background:linear-gradient(100deg,var(--pink),#ff9acb)}button.yellow{background:linear-gradient(100deg,var(--yellow),#fff0ac)}button:disabled{opacity:.45;cursor:not-allowed}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#ffffff12;border:1px solid #ffffff22;border-radius:99px;padding:5px 10px;font-size:12px;color:var(--cyan);margin:3px}.bigcode{font-size:32px;letter-spacing:7px;color:var(--yellow);font-weight:900}.status{padding:10px 12px;background:#10132c;border-radius:12px;color:var(--muted);margin:10px 0}.question{font-size:clamp(20px,4vw,28px);font-weight:850;margin:12px 0 18px}.option{display:block;width:100%;text-align:left;background:#30365f;color:white;border:1px solid #ffffff20;margin:8px 0;padding:14px}.option:active{transform:scale(.99)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.leader{display:flex;justify-content:space-between;gap:10px;padding:10px;border-bottom:1px solid #ffffff15}.leader:last-child{border:0}.leader b{color:var(--yellow)}.small{font-size:12px}.good{color:var(--green)}.bad{color:#ff91a7}.section-title{font-size:19px;margin:0 0 12px}.footer{text-align:center;color:#8589b0;font-size:12px;margin-top:25px}.pairrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.pairrow input{min-width:0}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="eyebrow">✮₊⊹ CORTIS STAN (cotl) ⊹₊✮ 🩵</div><h1>RISING SURVIVAL ARENA</h1><p>Compete • Survive • Rise to the Top</p><div class="pill">Organized by Dedel & Ayyara</div></header>
+
+<section id="home" class="card">
+<h2 class="section-title">Masuk Arena</h2><div class="grid">
+<div><h3>Buat Ruangan</h3><label>Nama host</label><input id="hostName" maxlength="24" placeholder="Nama host"><button id="createBtn" class="pink">Buat room</button><p class="muted">Host dapat mengatur soal, ronde, eliminasi, dan co-host.</p></div>
+<div><h3>Gabung Permainan</h3><label>Kode ruangan</label><input id="joinCode" maxlength="5" placeholder="CONTOH: A1B2C"><label>Nama pemain</label><input id="playerName" maxlength="24" placeholder="Nama kamu"><button id="joinBtn">Gabung room</button></div>
+</div><div id="homeMsg" class="status">Buat ruangan baru atau masukkan kode undangan.</div>
+</section>
+
+<section id="arena" class="hidden">
+<div class="card"><div class="row"><div><div class="eyebrow">ROOM CODE</div><div id="roomCode" class="bigcode">-----</div></div><div><span id="rolePill" class="pill">PLAYER</span><div id="stageText" class="muted">QUALIFIER</div></div></div><div class="row"><button id="copyCode" class="secondary">Salin kode</button><button id="leaveBtn" class="secondary">Keluar</button></div><div id="roomStatus" class="status">Menunggu pemain...</div></div>
+<div id="hostPanel" class="card hidden"><h2 class="section-title">Host Control Room</h2><div class="grid">
+<div><h3>Kelola co-host</h3><label>Nama pemain yang dijadikan co-host</label><input id="cohostName" placeholder="Nama pemain"><button id="cohostBtn" class="secondary">Jadikan co-host</button></div>
+<div><h3>Kontrol permainan</h3><button id="startBtn" class="pink">Mulai permainan</button><button id="revealBtn" class="yellow">Buka hasil jawaban</button><button id="nextBtn">Soal berikutnya</button><button id="advanceBtn" class="secondary">Lanjut tahap</button><button id="finishBtn" class="secondary">Akhiri game</button></div>
+</div>
+<h3>Editor soal</h3><p class="muted">Tambahkan soal sendiri. Format jawaban ABCD adalah A, B, C, atau D. Untuk menjodohkan, isi pasangan di bawah.</p>
+<label>Jenis soal</label><select id="qType"><option value="abcd">Pilihan ganda (ABCD)</option><option value="matching">Menjodohkan</option><option value="text">Jawaban singkat</option></select>
+<label>Pertanyaan</label><textarea id="qPrompt" placeholder="Tulis pertanyaan di sini..."></textarea>
+<div id="abcdFields"><div class="grid"><div><label>Opsi A</label><input id="optA"></div><div><label>Opsi B</label><input id="optB"></div><div><label>Opsi C</label><input id="optC"></div><div><label>Opsi D</label><input id="optD"></div></div><label>Kunci jawaban (A/B/C/D)</label><input id="qAnswer" maxlength="1" placeholder="A"></div>
+<div id="matchingFields" class="hidden"><p class="muted">Masukkan pasangan kiri dan kanan dalam urutan yang sama. Pemain menjawab dengan format 1-A, 2-B, dan seterusnya.</p><div id="pairInputs"></div><button id="addPairBtn" class="secondary">Tambah pasangan</button><label>Kunci pasangan, contoh: A,B,C</label><input id="pairAnswer" placeholder="A,B,C"></div>
+<div id="textFields" class="hidden"><label>Kunci jawaban</label><input id="textAnswer" placeholder="Jawaban benar"></div>
+<div class="grid"><div><label>Poin</label><input id="qPoints" type="number" value="100" min="1" max="1000"></div><div><label>Batas waktu (detik)</label><input id="qTime" type="number" value="20" min="5" max="180"></div></div>
+<div class="row"><button id="addQuestionBtn">Tambahkan soal</button><button id="saveQuestionsBtn" class="secondary">Simpan soal ke room</button></div><div id="questionCount" class="status">0 soal tersusun.</div>
+<h3>Eliminasi pemain</h3><label>Nama pemain</label><input id="eliminateName" placeholder="Nama pemain"><button id="eliminateBtn" class="pink">Eliminasi</button>
+</div>
+
+<div class="grid"><div class="card"><h2 class="section-title">Papan Peringkat</h2><div id="leaderboard" class="muted">Belum ada pemain.</div></div>
+<div class="card"><h2 class="section-title">Pemain di Arena</h2><div id="players" class="muted">Menunggu...</div></div></div>
+
+<div id="gamePanel" class="card"><div class="eyebrow" id="questionMeta">ARENA READY</div><div id="questionText" class="question">Menunggu host memulai permainan...</div><div id="answerArea"></div><div id="answerStatus" class="status">Jawabanmu akan muncul di sini.</div><div id="revealArea" class="status hidden"></div></div>
+<div class="card"><h2 class="section-title">Music Corner 🎵</h2><p class="muted">Pilih file backsound milikmu dari perangkat. File ini diputar di perangkat yang memilihnya.</p><input id="musicFile" type="file" accept="audio/*"><div class="row"><button id="musicPlay">Play</button><button id="musicPause" class="secondary">Pause</button><label style="flex:2">Volume <input id="musicVolume" type="range" min="0" max="1" step=".05" value=".5"></label></div><audio id="music" loop></audio></div>
+</section>
+<div class="footer">CSC Rising Survival Arena • Dedel & Ayyara</div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+let roomCode = "", role = "", staffToken = "", questions = [], activeQuestion = null, answered = false, currentStage = "QUALIFIER";
+const $ = id => document.getElementById(id);
+function show(id){$(id).classList.remove("hidden")} function hide(id){$(id).classList.add("hidden")}
+function msg(id,text){$(id).textContent=text}
+function emitAck(event,data){return new Promise(resolve=>socket.emit(event,data,resolve))}
+function enter(data){roomCode=data.code;role=data.role;hide("home");show("arena");$("roomCode").textContent=roomCode;$("rolePill").textContent=role.toUpperCase();if(role==="host"||role==="cohost")show("hostPanel");else hide("hostPanel");}
+$("createBtn").onclick=async()=>{const r=await emitAck("room:create",{hostName:$("hostName").value,title:"CORTIS STAN RISING SURVIVAL ARENA"});if(!r.ok)return msg("homeMsg",r.error);staffToken=r.token;enter(r);msg("homeMsg","Room berhasil dibuat.");};
+$("joinBtn").onclick=async()=>{const r=await emitAck("room:join",{code:$("joinCode").value.trim().toUpperCase(),name:$("playerName").value});if(!r.ok)return msg("homeMsg",r.error);enter(r);};
+$("copyCode").onclick=()=>navigator.clipboard?.writeText(roomCode).then(()=>msg("roomStatus","Kode room disalin!")).catch(()=>msg("roomStatus","Kode room: "+roomCode));
+$("leaveBtn").onclick=()=>location.reload();
+$("cohostBtn").onclick=async()=>{const r=await emitAck("host:grant-cohost",{code:roomCode,name:$("cohostName").value});msg("roomStatus",r.ok?"Co-host berhasil ditetapkan.":r.error);};
+$("startBtn").onclick=async()=>{const r=await emitAck("host:start",{code:roomCode});if(!r.ok)msg("roomStatus",r.error);};
+$("revealBtn").onclick=async()=>{const r=await emitAck("host:reveal",{code:roomCode});if(!r.ok)msg("roomStatus",r.error);};
+$("nextBtn").onclick=async()=>{const r=await emitAck("host:next",{code:roomCode});if(!r.ok)msg("roomStatus",r.error);};
+$("advanceBtn").onclick=async()=>{const r=await emitAck("host:advance-stage",{code:roomCode});if(!r.ok)msg("roomStatus",r.error);};
+$("finishBtn").onclick=async()=>{const r=await emitAck("host:finish",{code:roomCode});if(!r.ok)msg("roomStatus",r.error);};
+$("eliminateBtn").onclick=async()=>{const r=await emitAck("host:eliminate",{code:roomCode,playerName:$("eliminateName").value});msg("roomStatus",r.ok?"Pemain dieliminasi.":r.error);};
+
+function renderRoom(r){$("stageText").textContent=r.stage;currentStage=r.stage;$("roomStatus").textContent=`Status: ${r.status} • ${r.players.length} peserta/host terdaftar`;const players=r.players;
+$("leaderboard").innerHTML=players.slice().sort((a,b)=>b.score-a.score).map((p,i)=>`<div class="leader"><span>${i+1}. ${escapeHtml(p.name)} ${p.role!=="player"?"· "+p.role:""} ${p.alive?"":"· ELIMINATED"}</span><b>${p.score} pts</b></div>`).join("")||"Belum ada pemain.";
+$("players").innerHTML=players.map(p=>`<div class="leader"><span>${escapeHtml(p.name)} <span class="small">${p.connected?"● online":"○ offline"}</span></span><span class="${p.alive?"good":"bad"}">${p.role}</span></div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+socket.on("room:update",renderRoom);
+socket.on("game:question",data=>{activeQuestion=data.question;answered=false;hide("revealArea");$("answerStatus").textContent="Pilih atau kirim jawaban sebelum host melanjutkan."; $("questionMeta").textContent=`${data.stage} • SOAL ${data.index}/${data.total}`;$("questionText").textContent=activeQuestion.prompt;renderQuestion(activeQuestion);});
+socket.on("game:reveal",data=>{show("revealArea");$("revealArea").textContent="Kunci jawaban: "+JSON.stringify(data.answer)+" • Hasil: "+data.results.map(x=>x.name+": "+(x.correct?"benar":"belum tepat")+" (+"+x.earned+")").join(" | ");});
+socket.on("game:round-complete",()=>{$("questionText").textContent="Ronde selesai! Menunggu host menentukan tahap berikutnya.";hide("answerArea");});
+socket.on("game:all-answered",()=>{if(role==="host"||role==="cohost")msg("roomStatus","Semua pemain aktif sudah menjawab. Host dapat membuka hasil.");});
+socket.on("game:stage",d=>{msg("roomStatus","Tahap baru: "+d.stage);});
+socket.on("game:finished",r=>{$("questionText").textContent="PERMAINAN SELESAI! Lihat papan peringkat untuk hasil akhir.";hide("answerArea");});
+
+function renderQuestion(q){const area=$("answerArea");area.innerHTML="";if(role==="host"||role==="cohost"){area.innerHTML='<p class="muted">Host/co-host mengelola jalannya soal. Pemain mengirim jawaban dari perangkat masing-masing.</p>';return;}
+if(q.type==="abcd"){(q.options||[]).forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>submitAnswer(String.fromCharCode(65+i));area.appendChild(b);});}
+else if(q.type==="matching"){const p=document.createElement("p");p.className="muted";p.textContent="Pasangkan item dengan huruf yang benar. Jawab dengan urutan huruf, dipisahkan koma.";area.appendChild(p);(q.pairs||[]).forEach((pair,i)=>{const line=document.createElement("div");line.className="leader";line.innerHTML=`<span>${i+1}. ${escapeHtml(pair.left)}</span><b>${escapeHtml(pair.right)}</b>`;area.appendChild(line);});const inp=document.createElement("input");inp.placeholder="Contoh: A,B,C";inp.id="matchAnswer";area.appendChild(inp);const b=document.createElement("button");b.textContent="Kirim jawaban";b.onclick=()=>submitAnswer(inp.value.trim().toUpperCase().split(/[, ]+/));area.appendChild(b);}
+else{const inp=document.createElement("input");inp.placeholder="Tulis jawaban...";inp.id="shortAnswer";area.appendChild(inp);const b=document.createElement("button");b.textContent="Kirim jawaban";b.onclick=()=>submitAnswer(inp.value.trim());area.appendChild(b);}
+}
+async function submitAnswer(answer){if(answered)return;const r=await emitAck("player:answer",{code:roomCode,answer});if(!r.ok)return msg("answerStatus",r.error);answered=true;msg("answerStatus",r.correct?`Benar! +${r.earned} poin.`:"Jawaban terkirim. Tunggu hasil dari host.");$("answerArea").querySelectorAll("button,input").forEach(x=>x.disabled=true);}
+
+$("qType").onchange=()=>{const t=$("qType").value; t==="abcd"?show("abcdFields"):hide("abcdFields");t==="matching"?show("matchingFields"):hide("matchingFields");t==="text"?show("textFields"):hide("textFields");};
+let pairCount=0;
+function addPair(){pairCount++;const d=document.createElement("div");d.className="pairrow";d.innerHTML=`<input placeholder="Item ${pairCount}" class="pairLeft"><input placeholder="Pasangan ${String.fromCharCode(64+pairCount)}" class="pairRight">`; $("pairInputs").appendChild(d);}
+$("addPairBtn").onclick=addPair;addPair();addPair();addPair();
+$("addQuestionBtn").onclick=()=>{const type=$("qType").value,prompt=$("qPrompt").value.trim();if(!prompt)return alert("Tulis pertanyaannya dulu.");let q={type,prompt,points:Number($("qPoints").value)||100,timeLimit:Number($("qTime").value)||20};
+if(type==="abcd"){q.options=[$("optA").value,$("optB").value,$("optC").value,$("optD").value];q.answer=$("qAnswer").value.trim().toUpperCase();if(q.options.some(x=>!x.trim())||!["A","B","C","D"].includes(q.answer))return alert("Lengkapi 4 opsi dan kunci A/B/C/D.");}
+if(type==="matching"){q.pairs=[...document.querySelectorAll(".pairrow")].map(x=>({left:x.querySelector(".pairLeft").value.trim(),right:x.querySelector(".pairRight").value.trim()})).filter(x=>x.left&&x.right);q.answer=$("pairAnswer").value.trim().toUpperCase().split(/[, ]+/);if(!q.pairs.length||q.answer.length!==q.pairs.length)return alert("Lengkapi pasangan dan kunci sesuai jumlah pasangan.");}
+if(type==="text"){q.answer=$("textAnswer").value.trim().toLowerCase();if(!q.answer)return alert("Isi kunci jawaban.");}
+questions.push(q);msg("questionCount",questions.length+" soal tersusun di editor.");$("qPrompt").value="";};
+$("saveQuestionsBtn").onclick=async()=>{if(!questions.length)return msg("questionCount","Belum ada soal.");const r=await emitAck("host:set-questions",{code:roomCode,questions});msg("questionCount",r.ok?`${r.count} soal berhasil disimpan ke room.`:r.error);};
+
+$("musicFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const audio=$("music");if(audio.dataset.url)URL.revokeObjectURL(audio.dataset.url);const url=URL.createObjectURL(f);audio.src=url;audio.dataset.url=url;msg("roomStatus","Backsound lokal siap diputar di perangkat ini.");};
+$("musicPlay").onclick=()=>$("music").play().catch(()=>msg("roomStatus","Pilih file musik terlebih dahulu."));
+$("musicPause").onclick=()=>$("music").pause();
+$("musicVolume").oninput=e=>$("music").volume=Number(e.target.value);
+</script></body></html>
